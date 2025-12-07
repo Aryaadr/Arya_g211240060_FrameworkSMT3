@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Pinjam_m extends Model
+{
+use  HasFactory;
+    protected $table = 'pinjam';
+    protected $primaryKey ='id_pinjam';
+    public $timestamps = false;
+
+    function insert_record($data)
+    {
+        $result = self::insert($data);
+        return$result;
+    }
+   public function get_all()
+{
+    return self::join('anggota', 'pinjam.id_anggota', '=', 'anggota.id_anggota')
+        ->join('buku', 'pinjam.id_buku', '=', 'buku.id_buku')
+        ->select('pinjam.*', 'anggota.nama as nama_anggota', 'buku.judul as judul_buku')
+        ->get();
+}
+
+}
+
